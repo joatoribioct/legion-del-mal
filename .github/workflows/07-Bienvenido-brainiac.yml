@@ -1,0 +1,24 @@
+name: 🤖 Bienvenido Brainiac
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  responder-issue:
+    name: Responder a la issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comentar en la issue
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🧠 ¡Hola @${context.payload.issue.user.login}! Tu issue está siendo revisada por **Brainiac**. Pronto tendrás novedades.`
+            });
